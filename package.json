@@ -11,7 +11,8 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "db:seed": "tsx scripts/seed.ts",
     "db:reset": "tsx scripts/migrate.ts --reset && tsx scripts/seed.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/recorridos.e2e.mjs"
   },
   "type": "module",
   "dependencies": {

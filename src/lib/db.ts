@@ -4,7 +4,7 @@ import pg from "pg";
 pg.types.setTypeParser(1082, (v) => v); // date -> 'YYYY-MM-DD'
 pg.types.setTypeParser(1083, (v) => v); // time -> 'HH:MM:SS'
 pg.types.setTypeParser(1700, (v) => Number(v)); // numeric -> number
-pg.types.setTypeParser(1182, (v) => (v === "{}" ? [] : v.slice(1, -1).split(","))); // date[] -> string[]
+pg.types.setTypeParser(1182 as never, (v) => (v === "{}" ? [] : v.slice(1, -1).split(","))); // date[] -> string[]
 
 const globalForPg = globalThis as unknown as { __barberPool?: pg.Pool };
 
