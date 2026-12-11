@@ -85,12 +85,15 @@ o llegan solas cuando el cliente usa su enlace individual (confirmar, cambiar o 
 Los enlaces del cliente son individuales, de 32 bytes aleatorios, se guardan solo como huella SHA-256,
 vencen y dan acceso únicamente a su cita.
 
-## Publicar (igual que la app de agua)
+## Publicar en Vercel
 
-1. Crea un proyecto en Supabase y copia la cadena de conexión (pooler, modo transacción).
-2. Corre `npm run db:migrate` apuntando a esa base (y `db:seed` solo si quieres la demo).
-3. En Vercel importa el repositorio y define `DATABASE_URL`, `APP_SECRET` y `PUBLIC_BASE_URL`.
-4. El QR de la barbería (Panel → Compartir) apunta a `PUBLIC_BASE_URL/b/<slug>`.
+1. En Vercel importa el repositorio.
+2. En el proyecto, pestaña **Storage**, crea una base **Neon** (gratis) y conéctala: Vercel agrega `DATABASE_URL` solo.
+   También sirve Supabase: pega su cadena de conexión como `DATABASE_URL`.
+3. En **Settings → Environment Variables** agrega `APP_SECRET` (32+ caracteres aleatorios) y, si quieres, `PUBLIC_BASE_URL`.
+4. Vuelve a desplegar. `vercel.json` corre `npm run db:setup` antes de compilar: aplica las migraciones pendientes
+   y crea la barbería demo solo si la base está vacía (nunca borra datos).
+5. El QR de la barbería (Panel → QR) apunta a `PUBLIC_BASE_URL/b/<slug>`.
 
 ## Estructura
 
