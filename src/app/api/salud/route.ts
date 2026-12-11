@@ -7,9 +7,12 @@ export async function GET() {
   const out: Record<string, unknown> = {
     DATABASE_URL: Boolean(process.env.DATABASE_URL),
     APP_SECRET: (process.env.APP_SECRET?.length ?? 0) >= 16,
+    // Solo nombres (nunca valores) de variables que parecen de base de datos.
+    variables_base: Object.keys(process.env).filter((k) => /DATABASE|POSTGRES|^PG|NEON/i.test(k)).sort(),
   };
-  if (process.env.DATABASE_URL) {
-    const c = new pg.Client({ connectionString: process.env.DATABASE_URL });
+  const url = process.env.DATABASE_URL ?? process.env.POSTGRES_URL;
+  if (url) {
+    const c = new pg.Client({ connectionString: url });
     try {
       await c.connect();
       const t = await c.query("SELECT to_regclass('public.businesses') IS NOT NULL AS ok");

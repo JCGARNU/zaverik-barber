@@ -10,7 +10,7 @@ const globalForPg = globalThis as unknown as { __barberPool?: pg.Pool };
 
 export function pool(): pg.Pool {
   if (!globalForPg.__barberPool) {
-    const connectionString = process.env.DATABASE_URL;
+    const connectionString = process.env.DATABASE_URL ?? process.env.POSTGRES_URL;
     if (!connectionString) throw new Error("Falta DATABASE_URL (ver .env.example)");
     globalForPg.__barberPool = new pg.Pool({ connectionString, max: Number(process.env.DB_POOL_MAX ?? 10) });
   }

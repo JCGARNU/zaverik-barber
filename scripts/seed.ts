@@ -141,7 +141,7 @@ export async function seed(client: pg.Client | pg.PoolClient, at = new Date()) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   loadEnv();
-  const url = process.env.DATABASE_ADMIN_URL ?? process.env.DATABASE_URL;
+  const url = process.env.DATABASE_ADMIN_URL ?? process.env.DATABASE_URL ?? process.env.POSTGRES_URL;
   if (!url) throw new Error("Falta DATABASE_URL");
   const client = new pg.Client({ connectionString: url });
   await client.connect();

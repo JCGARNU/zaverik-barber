@@ -6,7 +6,7 @@ import pg from "pg";
 import { loadEnv } from "./env";
 
 loadEnv();
-const url = process.env.DATABASE_ADMIN_URL ?? process.env.DATABASE_URL;
+const url = process.env.DATABASE_ADMIN_URL ?? process.env.DATABASE_URL ?? process.env.POSTGRES_URL;
 if (!url) throw new Error("Falta DATABASE_ADMIN_URL o DATABASE_URL");
 
 async function main() {
