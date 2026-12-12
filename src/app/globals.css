@@ -1,16 +1,20 @@
 /* APP Barber by Zaverik · estética editorial de barbería urbana (Brooklyn / Lower East Side) */
 :root {
-  --carbon: #191919;
-  --carbon-2: #232323;
-  --steel: #8a8f94;
-  --ivory: #f6f2ea;
-  --ivory-2: #ece6da;
-  --paper: #fffdf8;
-  --brick: #a6382d;
-  --brick-dark: #8a2d24;
-  --ink: #191919;
-  --muted: #5f5a52;
-  --line: #ddd5c6;
+  /* Tema negro: fondo casi negro, tarjetas grafito, texto marfil y acento ladrillo. */
+  --bg: #0b0b0b;
+  --carbon: #000000;
+  --carbon-2: #1c1c1c;
+  --steel: #9a9fa4;
+  --ivory: #f3efe8;
+  --ivory-2: #262626;
+  --paper: #161616;
+  --brick: #b23a2e;
+  --brick-dark: #93291f;
+  --ink: #f3efe8;
+  --muted: #a8a29a;
+  --line: #2c2c2c;
+  --sel-bg: #f3efe8;
+  --sel-fg: #0b0b0b;
   /* estados de agenda: siempre acompañados de texto */
   --st-booked: #3d5a80;
   --st-confirmed: #2f6b45;
@@ -24,7 +28,8 @@
   --text: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-family: var(--text);
   color: var(--ink);
-  background: var(--ivory);
+  background: var(--bg);
+  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
 }
 * { box-sizing: border-box; }
@@ -100,7 +105,7 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, .choice:focus-vis
 /* ---------------------------------------------------------------- portada pública */
 .hero { position: relative; min-height: 62svh; display: flex; align-items: flex-end; color: #fff; background: var(--carbon); isolation: isolate; }
 .hero > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(25,25,25,0.15) 0%, rgba(25,25,25,0.35) 45%, rgba(25,25,25,0.94) 100%); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.45) 45%, #0b0b0b 100%); }
 .hero .wrap { width: 100%; padding-bottom: 22px; }
 .hero h1 { font-size: clamp(2.6rem, 12vw, 4.2rem); margin-bottom: 6px; }
 .hero .where { font-family: var(--display); font-size: 1.15rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.92; }
@@ -247,3 +252,37 @@ input[type="range"] { min-height: 0; padding: 0; accent-color: var(--brick); }
 table.plain { width: 100%; border-collapse: collapse; }
 table.plain td, table.plain th { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; font-size: 0.92rem; vertical-align: top; }
 @media print { .noprint { display: none !important; } body { background: #fff; } }
+
+/* ---------------------------------------------------------------- ajustes del tema negro */
+input, select, textarea { border-color: #3a3a3a; }
+.btn.dark { background: var(--carbon-2); }
+.btn.danger { background: transparent; }
+.card.dark, .tile.dark { background: #000; border-color: var(--line); }
+.alert { background: #2a2110; border-color: #6b5320; color: #f6e3b8; }
+.alert.bad { background: #2c1512; border-color: #7a3129; color: #f6cfc8; }
+.alert.ok { background: #102119; border-color: #2f6b45; color: #cfe9d8; }
+.st-booked { color: #9cb8dd; background: #18222e; }
+.st-confirmed { color: #8fd0a6; background: #13241a; }
+.st-done { color: #b5b5b5; background: #222; }
+.st-cancelled { color: #c7b8a8; background: #241f1a; }
+.st-noshow { color: #f0b860; background: #2a1f0f; }
+.st-free { color: #8fd0a6; background: #13241a; }
+.flag.next { color: #9cb8dd; }
+.appt.in_service { background: #1d1412; }
+.free-slot { background: #0f1a13; border-color: #2f6b45; color: #8fd0a6; }
+.break-slot { background: repeating-linear-gradient(-45deg, #1a1a1a, #1a1a1a 6px, #141414 6px, #141414 12px); }
+.days button.on, .chip.on, .tabs a.on { background: var(--sel-bg); border-color: var(--sel-bg); color: var(--sel-fg); }
+.days button.on .d, .days button.on .c { color: var(--sel-fg); }
+.times button.on { background: var(--brick); border-color: var(--brick); color: #fff; }
+.any-card { border-color: var(--brick); background: #1a0f0d; }
+.bubble { color: #111; }
+.sticky-cta { background: linear-gradient(180deg, rgba(11,11,11,0), var(--bg) 30%); }
+.portrait { background: linear-gradient(160deg, #1f1f1f, #0a0a0a); }
+.flow-top, .ptop, .foot, .ticket .head, .topbar { border-bottom: 1px solid var(--line); }
+.tile.brand .tile-ic { color: #fff; }
+.gallery { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; height: 260px; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; filter: saturate(0.9) contrast(1.05); }
+.gallery img:first-child { grid-row: span 2; }
+.home-hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; isolation: isolate; color: #fff; }
+.home-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.home-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 45%, #0b0b0b 100%); }

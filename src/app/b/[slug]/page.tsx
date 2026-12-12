@@ -1,3 +1,4 @@
+import { AMBIENTE } from "@/lib/ambiente";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { nextSlots, nowFor } from "@/core/availability";
@@ -67,6 +68,13 @@ export default async function Portada({ params }: { params: Promise<{ slug: stri
               <div className="p num">{mxn(s.price_cents)}</div>
             </Link>
           ))}
+        </section>
+
+        <section className="section" aria-label="El ambiente">
+          <h2>El ambiente</h2>
+          <div className="gallery">
+            {AMBIENTE.map((f) => <img key={f.src} src={f.src} alt={f.alt} loading="lazy" />)}
+          </div>
         </section>
 
         <section className="section" id="barberos">

@@ -9,7 +9,7 @@ export async function searchCustomers(tx: Tx, q: string) {
     `SELECT c.id, c.name, c.phone, c.invite_opt_in,
             (SELECT max(date) FROM appointments a WHERE a.customer_id = c.id AND a.status = 'completed') AS last_visit,
             (SELECT count(*)::int FROM appointments a WHERE a.customer_id = c.id AND a.status = 'completed') AS visits,
-            (SELECT min(date) FROM appointments a WHERE a.customer_id = c.id AND a.status IN ('booked','confirmed') AND a.date >= CURRENT_DATE) AS next_date
+            (SELECT min(date) FROM appointments a WHERE a.customer_id = c.id AND a.status IN ('booked','confirmed') AND a.date >= (SELECT (now() AT TIME ZONE timezone)::date FROM businesses WHERE id = c.business_id)) AS next_date
      FROM customers c
      WHERE $1 = '%%' OR lower(c.name) LIKE $1 OR ($2 <> '' AND c.phone LIKE '%' || $2 || '%')
      ORDER BY last_visit DESC NULLS LAST, c.name LIMIT 60`, [term, digits]);

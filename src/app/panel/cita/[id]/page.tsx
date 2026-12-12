@@ -55,7 +55,7 @@ export default async function Cita({ params, searchParams }: { params: Promise<{
             <div className="btns">
               {a.status === "booked" && <form action={recordResponseAction}><input type="hidden" name="id" value={id} /><input type="hidden" name="response" value="confirm" /><input type="hidden" name="back" value={here} /><button className="btn dark">Confirmó</button></form>}
               <form action={recordResponseAction}><input type="hidden" name="id" value={id} /><input type="hidden" name="response" value="change" /><input type="hidden" name="back" value={here} /><button className="btn line">Pidió cambio</button></form>
-              <form action={recordResponseAction} className="card" style={{ margin: 0, background: "var(--ivory)" }}>
+              <form action={recordResponseAction} className="card" style={{ margin: 0, background: "var(--carbon-2)" }}>
                 <input type="hidden" name="id" value={id} /><input type="hidden" name="response" value="cancel" /><input type="hidden" name="back" value={here} />
                 <label className="check" style={{ margin: "0 0 10px" }}><input type="checkbox" name="sure" value="1" required /><span>Confirmo que el cliente pidió cancelar</span></label>
                 <button className="btn danger">Canceló</button>

@@ -39,7 +39,7 @@ export default function AddWalkin({ services, barbers, action }: {
       <label htmlFor="wp">Celular <span className="muted">(opcional)</span></label>
       <input id="wp" name="phone" inputMode="tel" placeholder="10 dígitos" />
       {est && (
-        <div className="alert" style={{ background: "var(--ivory)", borderColor: "var(--line)" }} aria-live="polite">
+        <div className="alert" style={{ background: "var(--carbon-2)", borderColor: "var(--line)" }} aria-live="polite">
           {est.best?.start != null ? (
             <div><b>Lo antes posible: {names[est.best.barberId]} a las <span className="num">{h(est.best.start)}</span></b> · {wait(est.best.start - est.clock.minutes)}</div>
           ) : <div><b>Hoy ya no cabe este servicio.</b> Ofrece una cita para otro día o Avísame.</div>}

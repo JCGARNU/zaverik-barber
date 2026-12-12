@@ -132,7 +132,7 @@ check("Primero disponible: el resumen muestra nombre y foto del barbero asignado
 await p2.close();
 
 // ------------------------------------------------------------ 4. Disponibilidad: dos clientes, un espacio
-const tomorrow = (await q("SELECT (CURRENT_DATE + 2)::text AS d"))[0].d;
+const tomorrow = (await q("SELECT ((now() AT TIME ZONE 'America/Mexico_City')::date + 2)::text AS d"))[0].d;
 const body = (n, ph) => JSON.stringify({ serviceId: svc["Corte clásico"], barberId: ids.Andrés, date: tomorrow, start: 13 * 60 + 30, name: n, phone: ph, idempotencyKey: crypto.randomUUID() });
 const [r1, r2] = await Promise.all([
   fetch(`${BASE}/api/b/bowery/book`, { method: "POST", headers: { "Content-Type": "application/json" }, body: body("Uno", "5512340003") }),
@@ -164,7 +164,7 @@ await s.getByRole("button", { name: "Agregar a la fila" }).click();
 await s.waitForURL(/ok=/);
 const before = await s.locator(".card", { hasText: "Beto (sin cita)" }).locator(".display").innerText();
 // Andrés registra 10 min de retraso en su cita de 1 p. m. → la estimación se ajusta.
-const [andres1pm] = await q("SELECT id FROM appointments WHERE barber_id = $1 AND date = CURRENT_DATE AND start_min = 780", [ids.Andrés]);
+const [andres1pm] = await q("SELECT id FROM appointments WHERE barber_id = $1 AND date = (now() AT TIME ZONE 'America/Mexico_City')::date AND start_min = 780", [ids.Andrés]);
 await s.goto(`${BASE}/panel/hoy?b=${ids.Andrés}`);
 await s.locator(".appt", { hasText: "Jorge Salinas" }).getByRole("button", { name: "+10 min" }).click();
 await s.waitForURL(/ok=/);
@@ -233,7 +233,7 @@ check("Las tarjetas confirmadas desaparecen de la bandeja", gone);
 
 // ------------------------------------------------------------ 7. Recuperación
 // Rafael cancela su corte de 5 p. m. con Luis desde su enlace (cancelar pide confirmación).
-const [rafa] = await q(`SELECT a.id FROM appointments a JOIN customers c ON c.id = a.customer_id WHERE c.name = 'Rafael Ortiz' AND a.date = CURRENT_DATE`);
+const [rafa] = await q(`SELECT a.id FROM appointments a JOIN customers c ON c.id = a.customer_id WHERE c.name = 'Rafael Ortiz' AND a.date = (now() AT TIME ZONE 'America/Mexico_City')::date`);
 await s.goto(`${BASE}/panel/pendientes`);
 const rafaCard = await q(`SELECT id FROM pending_items WHERE appointment_id = $1`, [rafa.id]);
 let rafaLink;

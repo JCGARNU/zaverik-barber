@@ -12,9 +12,9 @@ const TZ = "America/Mexico_City";
 
 // Fotografía de Unsplash (licencia Unsplash: uso comercial gratuito). Ver PHOTO_CREDITS.md.
 export const PHOTOS = {
-  cover: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?fm=jpg&q=70&w=1600&fit=crop",
-  luis: "https://images.unsplash.com/photo-1553521041-d168abd31de3?fm=jpg&q=70&w=720&h=960&fit=crop&crop=faces",
-  andres: "https://images.unsplash.com/photo-1598524374912-6b0b0bab43dd?fm=jpg&q=70&w=720&h=960&fit=crop&crop=faces",
+  cover: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?fm=jpg&q=70&w=1600&h=1100&fit=crop&crop=entropy",
+  luis: "https://images.unsplash.com/photo-1582893561942-d61adcb2e534?fm=jpg&q=70&w=720&h=960&fit=crop&crop=faces",
+  andres: "https://images.unsplash.com/photo-1656337789708-cdf37b07112d?fm=jpg&q=70&w=720&h=960&fit=crop&crop=faces",
 };
 
 const H = (h: number, m = 0) => h * 60 + m;
